@@ -1,0 +1,71 @@
+export type Role = "player" | "owner" | "admin";
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  blocked: boolean;
+  created_at: string;
+};
+export type Court = {
+  id: string;
+  owner_id: string;
+  name: string;
+  sport: string;
+  area: string;
+  address: string;
+  description: string;
+  price: number;
+  image: string;
+  amenities: string[];
+  indoor: boolean;
+  open_hour: number;
+  close_hour: number;
+  owner_name?: string;
+};
+export type Booking = {
+  id: string;
+  court_id: string;
+  court_name: string;
+  sport: string;
+  area: string;
+  image: string;
+  player_name: string;
+  player_email: string;
+  play_date: string;
+  hour: number;
+  amount: number;
+  notes: string;
+  status: "pending" | "paid" | "approved" | "completed" | "cancelled";
+  payment_status: "unpaid" | "paid" | "refunded";
+  stripe_session_id: string | null;
+  checkout_expires_at: string | null;
+  created_at: string;
+};
+export type Stats = {
+  total_bookings: number;
+  upcoming: number;
+  pending: number;
+  completed: number;
+  total_paid: number;
+  total_courts: number;
+  total_users?: number;
+  monthly: { month: string; bookings: number; revenue: number }[];
+};
+export type Payment = {
+  id: string;
+  booking_id: string;
+  court_name: string;
+  player_name: string;
+  email: string;
+  amount: number;
+  currency: string;
+  status: string;
+  created_at: string;
+  stripe_session_id: string;
+};
+export type AppConfig = {
+  googleClientId: string | null;
+  paymentsEnabled: boolean;
+  demo: boolean;
+};

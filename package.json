@@ -1,0 +1,14 @@
+{
+  "name": "courtly-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "test": "npm --prefix server test && npm --prefix client run typecheck",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.3"
+  }
+}
