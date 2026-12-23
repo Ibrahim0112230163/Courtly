@@ -2,16 +2,16 @@
 
 ## What the project needs from you
 
-| Item                                                              | Where it goes                           | Why                                                  |
-| ----------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
-| Access to the Courtly GitHub repository | Remote `origin` at the workspace root | Publishes the frontend, backend, and documentation together |
-| PostgreSQL connection string                                      | Server `DATABASE_URL`                   | Persistent hosted data                               |
-| Hosting access for one Node API and one Next.js app               | Hosting dashboards                      | Publish both services                                |
-| Google Web OAuth Client ID                                        | Server `GOOGLE_CLIENT_ID`               | Google sign-in; the ID itself is public              |
-| Stripe sandbox secret key (`sk_test_…`)                           | Server `STRIPE_SECRET_KEY`              | Create and verify Checkout sessions                  |
-| Stripe endpoint signing secret (`whsec_…`)                        | Server `STRIPE_WEBHOOK_SECRET`          | Authenticate payment events                          |
-| Final frontend URL                                                | Server `FRONTEND_URL`                   | Cookie mutation origin and checkout return URLs      |
-| Final API URL                                                     | Client `API_URL`                        | Next.js `/api` rewrite                               |
+| Item                                                | Where it goes                         | Why                                                         |
+| --------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| Access to the Courtly GitHub repository             | Remote `origin` at the workspace root | Publishes the frontend, backend, and documentation together |
+| PostgreSQL connection string                        | Server `DATABASE_URL`                 | Persistent hosted data                                      |
+| Hosting access for one Node API and one Next.js app | Hosting dashboards                    | Publish both services                                       |
+| Google Web OAuth Client ID                          | Server `GOOGLE_CLIENT_ID`             | Google sign-in; the ID itself is public                     |
+| Stripe sandbox secret key (`sk_test_…`)             | Server `STRIPE_SECRET_KEY`            | Create and verify Checkout sessions                         |
+| Stripe endpoint signing secret (`whsec_…`)          | Server `STRIPE_WEBHOOK_SECRET`        | Authenticate payment events                                 |
+| Final frontend URL                                  | Server `FRONTEND_URL`                 | Cookie mutation origin and checkout return URLs             |
+| Final API URL                                       | Client `API_URL`                      | Next.js `/api` rewrite                                      |
 
 Set private values directly in your hosting secret settings or ignored local `.env`. Never put secret keys in `NEXT_PUBLIC_*` variables or Git commits. The Google JavaScript credential flow does not need a Google client secret. Stripe hosted checkout does not need a frontend publishable key.
 
@@ -103,6 +103,8 @@ References: [Stripe hosted Checkout fulfillment](https://docs.stripe.com/checkou
 Payment totals come from the booking record, not the browser. Webhook fulfillment checks the session ID, booking metadata, paid state, mode, sandbox flag, amount, and currency. A process failure with an uncertain checkout outcome holds the slot rather than releasing it. Retry Pay promptly; if the attempt stays unresolved, an operator must find its Stripe session by the `bookingId` metadata and reconcile it. This intentionally favors avoiding double booking over automatic recovery.
 
 ## Live acceptance check
+
+For bonus features, configure server-only `RESEND_API_KEY` and `EMAIL_FROM` using a verified sender, then follow [the bonus acceptance walkthrough](BONUS.md). Keep the API continuously running for the outbox worker. Allow 5 MB image bodies and unbuffered `text/event-stream` responses through your frontend proxy. Uploads persist in PostgreSQL; no external image bucket is required. Verify live updates from two browser profiles, download a paid receipt and approved calendar event, and check a real notification in the provider delivery log and recipient inbox.
 
 - Open both health and frontend URLs.
 - Register with email/password and verify each role's dashboard and direct reload.

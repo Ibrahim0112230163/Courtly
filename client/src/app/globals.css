@@ -3255,3 +3255,108 @@ td small {
     transform: none;
   }
 }
+
+.upload-preview {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #496259;
+  margin: 0 0 20px;
+}
+.download-control {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.download-error {
+  color: #aa3434;
+  max-width: 220px;
+  white-space: normal;
+}
+.notification-preferences {
+  padding: 20px 24px;
+  background: #f4f7f2;
+  border-bottom: 1px solid #e4e8e1;
+}
+.notification-preferences label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 600;
+}
+.notification-preferences input {
+  width: 18px;
+  height: 18px;
+  accent-color: #183f35;
+}
+.notification-preferences p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #59655d;
+}
+.notification-list {
+  display: grid;
+}
+.notification-card {
+  padding: 24px;
+  border-bottom: 1px solid #e4e8e1;
+}
+.notification-card.unread {
+  background: #fafff5;
+  border-left: 3px solid #527d36;
+}
+.notification-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.notification-title h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.notification-title time {
+  font-size: 12px;
+  color: #667166;
+}
+.notification-card p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.notification-card .table-actions {
+  flex-wrap: wrap;
+}
+.notification-card small {
+  color: #667166;
+}
+.notification-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .notification-card,
+  .notification-preferences {
+    padding: 16px;
+  }
+  .notification-card p {
+    font-size: 12px;
+  }
+}

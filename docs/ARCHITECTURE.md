@@ -163,20 +163,30 @@ The success URL does not prove payment. Fulfillment is idempotent: repeated even
 
 ## Source map
 
-| Layer | Main files |
-| --- | --- |
-| Frontend routes | `client/src/app/` |
-| Auth state and query cache | `client/src/components/providers.tsx` |
-| Public discovery and booking | `court-explorer.tsx`, `court-detail.tsx` |
-| Role dashboards and forms | `dashboard.tsx`, `court-editor.tsx`, `booking-list.tsx` |
-| Browser API client | `client/src/lib/api.ts` |
-| API composition and middleware | `server/src/app.js`, `auth.js`, `lib.js` |
-| Business routes | `courts.js`, `bookings.js`, `dashboard.js` |
-| Payment integration | `server/src/payments.js` |
-| Persistence | `server/src/db.js`, `schema.sql` |
-| Startup and reconciliation | `server/src/index.js` |
-| Integration tests | `server/test/api.test.js` |
-| Browser tests | `client/test/app.spec.ts` |
+| Layer                          | Main files                                              |
+| ------------------------------ | ------------------------------------------------------- |
+| Frontend routes                | `client/src/app/`                                       |
+| Auth state and query cache     | `client/src/components/providers.tsx`                   |
+| Public discovery and booking   | `court-explorer.tsx`, `court-detail.tsx`                |
+| Role dashboards and forms      | `dashboard.tsx`, `court-editor.tsx`, `booking-list.tsx` |
+| Browser API client             | `client/src/lib/api.ts`                                 |
+| API composition and middleware | `server/src/app.js`, `auth.js`, `lib.js`                |
+| Business routes                | `courts.js`, `bookings.js`, `dashboard.js`              |
+| Payment integration            | `server/src/payments.js`                                |
+| Persistence                    | `server/src/db.js`, `schema.sql`                        |
+| Startup and reconciliation     | `server/src/index.js`                                   |
+| Integration tests              | `server/test/api.test.js`                               |
+| Browser tests                  | `client/test/app.spec.ts`                               |
+
+## Bonus architecture
+
+Booking changes atomically create notification/outbox rows through the triggers in `server/src/bonus.sql`. The email worker claims durable jobs, sends through Resend outside the transaction, and retries with a stable provider idempotency key. Notification history works without email configuration.
+
+The same triggers increment database revisions. SSE streams observe those revisions and send cache invalidations; React refetches through TanStack Query. Public streams expose no private records, and private streams recheck session revocation and expiry. This includes updates originating in Stripe webhooks and the expiry worker.
+
+Uploaded photos are validated and re-encoded by Sharp, then stored in `court_images` as PostgreSQL bytes with ownership and quota checks. A generated foreign key on courts preserves referenced images. PDF receipts read verified payment records; calendar exports read approved bookings. Both apply participant/admin checks before generating a file.
+
+See [the bonus guide](BONUS.md) for APIs, operating limits and testing.
 
 ## Deployment shape and current status
 

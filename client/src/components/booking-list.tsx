@@ -12,6 +12,7 @@ import {
 } from "@/lib/api";
 import type { Booking, Role } from "@/lib/types";
 import { Empty, ErrorBox, Status } from "./ui";
+import { DownloadButton } from "./download-button";
 
 type Action = (path: string, method: string, body?: object) => Promise<void>;
 export function BookingList({
@@ -97,6 +98,12 @@ export function BookingList({
                 </td>
                 <td>
                   <div className="table-actions">
+                    {b.payment_status !== "unpaid" && (
+                      <DownloadButton bookingId={b.id} kind="receipt" />
+                    )}
+                    {["approved", "completed"].includes(b.status) && (
+                      <DownloadButton bookingId={b.id} kind="calendar" />
+                    )}
                     {role === "player" && b.status === "pending" && (
                       <>
                         <button

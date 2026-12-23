@@ -76,7 +76,7 @@ test("intended page redirect, booking, editing, cancellation, and private reload
   await row.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(row.locator(".status")).toHaveText("cancelled");
   await row.getByRole("button", { name: "Remove", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("All set");
+  await expect(page.locator(".success-box")).toContainText("All set");
 });
 
 test("owner can create, edit and delete a court", async ({ page }) => {

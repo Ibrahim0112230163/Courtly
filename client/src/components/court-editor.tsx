@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import type { Court } from "@/lib/types";
-import { api } from "@/lib/api";
+import { api, courtImage } from "@/lib/api";
 import { ErrorBox } from "./ui";
 
 export function CourtEditor({
@@ -16,11 +16,16 @@ export function CourtEditor({
 }) {
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [photo, setPhoto] = useState(
+    court?.image ||
+      "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=85",
+  );
   return (
     <div
       className="modal-overlay"
       onClick={(e) => {
-        if (e.target === e.currentTarget && !busy) close();
+        if (e.target === e.currentTarget && !busy && !uploading) close();
       }}
     >
       <section
@@ -40,7 +45,7 @@ export function CourtEditor({
             type="button"
             className="icon-button"
             aria-label="Close editor"
-            disabled={busy}
+            disabled={busy || uploading}
             onClick={close}
           >
             <X />
@@ -49,6 +54,7 @@ export function CourtEditor({
         <form
           onSubmit={async (e) => {
             e.preventDefault();
+            if (uploading || busy) return;
             setBusy(true);
             setError(null);
             const data = new FormData(e.currentTarget);
@@ -59,7 +65,7 @@ export function CourtEditor({
               address: String(data.get("address")).trim(),
               description: String(data.get("description")).trim(),
               price: Math.round(Number(data.get("price")) * 100),
-              image: String(data.get("image")),
+              image: photo,
               amenities: String(data.get("amenities"))
                 .split(",")
                 .map((s) => s.trim())
@@ -83,8 +89,15 @@ export function CourtEditor({
               setBusy(false);
               return;
             }
-            if (!/^https:\/\/images\.unsplash\.com\//.test(input.image)) {
-              setError(new Error("Use an image URL from images.unsplash.com."));
+            if (
+              !/^https:\/\/images\.unsplash\.com\/[^\s]+$/.test(input.image) &&
+              !/^\/api\/images\/[0-9a-f-]{36}$/.test(input.image)
+            ) {
+              setError(
+                new Error(
+                  "Upload a photo or use an image URL from images.unsplash.com.",
+                ),
+              );
               setBusy(false);
               return;
             }
@@ -206,17 +219,67 @@ export function CourtEditor({
             </label>
           </div>
           <label className="field">
-            Photo URL (images.unsplash.com)
+            Upload court photo
+            <small>JPEG, PNG or WebP. Up to 5 MB and 20 megapixels.</small>
             <input
-              type="url"
-              name="image"
-              required
-              defaultValue={
-                court?.image ||
-                "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=85"
-              }
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              disabled={busy || uploading}
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setError(null);
+                if (
+                  !["image/jpeg", "image/png", "image/webp"].includes(
+                    file.type,
+                  ) ||
+                  file.size > 5 * 1024 * 1024
+                ) {
+                  setError(
+                    new Error("Choose a JPEG, PNG or WebP photo up to 5 MB."),
+                  );
+                  return;
+                }
+                setUploading(true);
+                try {
+                  const result = await api<{ image: string }>("/images", {
+                    method: "POST",
+                    headers: { "Content-Type": file.type },
+                    body: file,
+                  });
+                  setPhoto(result.image);
+                } catch (err) {
+                  setError(err);
+                } finally {
+                  setUploading(false);
+                }
+              }}
             />
           </label>
+          {uploading && <p role="status">Uploading your photo…</p>}
+          <img
+            className="upload-preview"
+            src={courtImage(photo)}
+            alt="Court photo preview"
+          />
+          {photo.startsWith("/api/images/") ? (
+            <p className="fine-print">
+              Uploaded photo ready. Save your court to publish it.
+            </p>
+          ) : (
+            <label className="field">
+              Photo URL (images.unsplash.com)
+              <input
+                type="url"
+                name="image"
+                required
+                value={photo}
+                disabled={busy || uploading}
+                onChange={(e) => setPhoto(e.target.value)}
+              />
+            </label>
+          )}
           <label className="field">
             Amenities <small>Separate with commas; up to 8</small>
             <input
@@ -232,11 +295,11 @@ export function CourtEditor({
               className="button button-outline"
               type="button"
               onClick={close}
-              disabled={busy}
+              disabled={busy || uploading}
             >
               Cancel
             </button>
-            <button className="button button-dark" disabled={busy}>
+            <button className="button button-dark" disabled={busy || uploading}>
               {busy ? "Saving…" : court ? "Save changes" : "Publish court"}
             </button>
           </div>

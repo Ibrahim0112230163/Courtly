@@ -46,6 +46,12 @@ TanStack Query caches server data, refetches booking availability, and invalidat
 
 The seed photographs and fonts are bundled locally. Photo sources are listed in `public/images/README.md`; font licenses are included in `public/fonts/`. The sample courts are fictional, and the images are illustrative.
 
+## Bonus features
+
+Each dashboard has a live connection indicator and a Notifications inbox with unread counts, mark-as-read, pagination and email preferences. Owners upload court photos with validation and a preview. Eligible bookings offer PDF receipts and calendar files; admin payment rows also offer receipts. SSE events invalidate TanStack Query caches, with automatic reconnection and a polling fallback.
+
+See [the bonus walkthrough](docs/BONUS.md) for a two-browser demonstration, email configuration, upload limits and acceptance checks.
+
 ## Verify
 
 ```sh

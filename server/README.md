@@ -68,6 +68,10 @@ Only Stripe card test payments are supported. Creation uses stored court prices.
 
 `pending → paid → approved → completed`; eligible cancellation leads to `cancelled`. Owners alone approve and complete. Completion is allowed only after the game ends. Players can cancel paid games at least 24 hours before play. Read [the full project guide](docs/PROJECT.md) for rules, scope, tradeoffs and known limitations.
 
+## Bonus features
+
+The API supports persistent validated photo uploads, scoped notification history and email preferences, a durable Resend outbox, authenticated/public SSE updates, PDF payment receipts and calendar downloads. See [bonus setup, API routes and verification](docs/BONUS.md). Add `RESEND_API_KEY` and `EMAIL_FROM` to enable email delivery; no image storage account is needed. Uploads are the sole exception to the JSON content-type requirement and retain the same Origin and authentication checks.
+
 ## Verification and deployment
 
 `npm test` runs integration tests with PostgreSQL and a controlled Stripe test double. Set `TEST_DATABASE_URL` to a dedicated empty test database to exercise the pg adapter. CI provisions PostgreSQL for this suite. It does not validate a real Google/Stripe account connection.

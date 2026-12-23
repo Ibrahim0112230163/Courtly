@@ -6,17 +6,17 @@ A full-stack court booking application built for the Web Instructor Trainee hiri
 
 The application is maintained in the public [Courtly repository](https://github.com/Ibrahim0112230163/Courtly), with independently runnable `client/` and `server/` applications and separate dependency locks. No live deployments have been created yet. Google and Stripe integrations require account credentials and live sandbox verification before submission.
 
-| Deliverable              | Location / status                                        |
-| ------------------------ | -------------------------------------------------------- |
-| Frontend                 | `client/` — Next.js App Router, React, TypeScript        |
-| Backend                  | `server/` — Node.js, Express, PostgreSQL                 |
-| Local website            | http://localhost:3000                                    |
-| Local API                | http://localhost:4000/api/health                         |
-| Source repository        | [Ibrahim0112230163/Courtly](https://github.com/Ibrahim0112230163/Courtly) |
-| Live frontend            | Pending deployment                                       |
-| Live API                 | Pending deployment                                       |
-| Google sign-in           | Implemented; OAuth Client ID required                    |
-| Online payment           | Implemented; Stripe test key and webhook secret required |
+| Deliverable       | Location / status                                                         |
+| ----------------- | ------------------------------------------------------------------------- |
+| Frontend          | `client/` — Next.js App Router, React, TypeScript                         |
+| Backend           | `server/` — Node.js, Express, PostgreSQL                                  |
+| Local website     | http://localhost:3000                                                     |
+| Local API         | http://localhost:4000/api/health                                          |
+| Source repository | [Ibrahim0112230163/Courtly](https://github.com/Ibrahim0112230163/Courtly) |
+| Live frontend     | Pending deployment                                                        |
+| Live API          | Pending deployment                                                        |
+| Google sign-in    | Implemented; OAuth Client ID required                                     |
+| Online payment    | Implemented; Stripe test key and webhook secret required                  |
 
 ## Run it locally
 
@@ -140,3 +140,7 @@ Browser tests use the local demo accounts and exercise discovery, pagination, mo
 This is a hiring assessment, not a finished marketplace: no host payouts, real-money payments, verified venue addresses, email verification, password reset, multi-city timezones, or asynchronous payment methods. Only Stripe card sandbox payments are supported. Bookings are capped at 500 returned rows per dashboard request; a larger deployment should paginate dashboards too. Distributed reconciliation and multiple-process migration coordination would need more infrastructure. Embedded PostgreSQL is for local work; managed PostgreSQL is required for deployment.
 
 See the API README in the server repository, frontend README in the client repository, [deployment guide](DEPLOYMENT.md), and [Bangla interview guide](INTERVIEW_GUIDE.md).
+
+## Bonus implementation
+
+Courtly now includes booking email notifications and an in-app inbox, persistent owner photo uploads, downloadable PDF payment receipts, live updates backed by TanStack Query, and calendar exports for approved bookings. See [the bonus setup and walkthrough](BONUS.md) for details, credentials, limits and verification.

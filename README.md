@@ -6,17 +6,17 @@ A full-stack court booking application built for the Web Instructor Trainee hiri
 
 The application is maintained as a single repository, with independently runnable `client/` and `server/` applications. The frontend and backend keep their own dependency locks. Google and Stripe integrations require account credentials and live sandbox verification before submission.
 
-| Deliverable              | Location / status                                        |
-| ------------------------ | -------------------------------------------------------- |
-| Frontend                 | `client/` — Next.js App Router, React, TypeScript        |
-| Backend                  | `server/` — Node.js, Express, PostgreSQL                 |
-| Local website            | http://localhost:3000                                    |
-| Local API                | http://localhost:4000/api/health                         |
-| Source repository        | [Ibrahim0112230163/Courtly](https://github.com/Ibrahim0112230163/Courtly) |
-| Live frontend            | Pending deployment                                       |
-| Live API                 | Pending deployment                                       |
-| Google sign-in           | Implemented; OAuth Client ID required                    |
-| Online payment           | Implemented; Stripe test key and webhook secret required |
+| Deliverable       | Location / status                                                         |
+| ----------------- | ------------------------------------------------------------------------- |
+| Frontend          | `client/` — Next.js App Router, React, TypeScript                         |
+| Backend           | `server/` — Node.js, Express, PostgreSQL                                  |
+| Local website     | http://localhost:3000                                                     |
+| Local API         | http://localhost:4000/api/health                                          |
+| Source repository | [Ibrahim0112230163/Courtly](https://github.com/Ibrahim0112230163/Courtly) |
+| Live frontend     | Pending deployment                                                        |
+| Live API          | Pending deployment                                                        |
+| Google sign-in    | Implemented; OAuth Client ID required                                     |
+| Online payment    | Implemented; Stripe test key and webhook secret required                  |
 
 ## Run it locally
 
@@ -80,14 +80,22 @@ Registration always creates a **Player**. An administrator grants the Owner role
 - Automated API integration tests and Chromium browser tests.
 - Bundled fonts and seed photographs, so the local UI does not require external image or font requests.
 
+## Bonus features
+
+All examples from the optional bonus section are implemented: booking email notifications with a durable retry queue, owner photo uploads, downloadable PDF receipts, live updates, and TanStack Query. Additional features include a persistent notification inbox, unread counts and preferences, and calendar downloads with a reminder for approved games.
+
+Open **Dashboard → Notifications**, **Owner → My courts → Add/Edit**, or the **Receipt PDF / Add to calendar** actions on eligible bookings. Email delivery needs `RESEND_API_KEY` and `EMAIL_FROM`; without them, in-app notifications still work. See [the bonus walkthrough and setup guide](docs/BONUS.md) for implementation details, limits, tests and provider acceptance steps.
+
+[View the mobile notification inbox](docs/screenshots/bonus-notifications-mobile.png).
+
 ## Screenshots
 
-| Home — desktop | Court explorer |
-| --- | --- |
+| Home — desktop                                                     | Court explorer                                                 |
+| ------------------------------------------------------------------ | -------------------------------------------------------------- |
 | ![Courtly home page on desktop](docs/screenshots/home-desktop.png) | ![Courtly court explorer](docs/screenshots/court-explorer.png) |
 
-| Court details | Admin dashboard |
-| --- | --- |
+| Court details                                                                 | Admin dashboard                                                  |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | ![Courtly court details and availability](docs/screenshots/court-details.png) | ![Courtly admin dashboard](docs/screenshots/admin-dashboard.png) |
 
 See the [system architecture](docs/ARCHITECTURE.md) for component, data, booking lifecycle, and payment flow diagrams.
@@ -114,7 +122,7 @@ pending --verified payment--> paid --owner--> approved --owner after session end
 
 The JWT lives in an **HttpOnly, SameSite=Lax cookie**, with `Secure` enabled in production and an eight-hour expiry. It is never returned to client JavaScript or saved in localStorage. This limits token exposure to client scripts. A `session_version` in the database revokes existing tokens on logout, role changes, and blocking.
 
-**Decision: route browser API calls through a same-origin Next.js rewrite.** The browser calls `/api/*`; Next forwards to the separately deployed Express server. The session cookie remains attached to the frontend origin, avoiding fragile cross-site cookie behavior. Express requires the configured `Origin` and JSON content type for every mutation, except the separately signature-verified Stripe webhook. Google uses its JavaScript credential callback through this same protected API, not a form-post callback.
+**Decision: route browser API calls through a same-origin Next.js rewrite.** The browser calls `/api/*`; Next forwards to the separately deployed Express server. The session cookie remains attached to the frontend origin, avoiding fragile cross-site cookie behavior. Express requires the configured `Origin` for cookie-authenticated mutations and JSON content except for the validated image-upload endpoint. Stripe webhooks use separate signature verification. Google uses its JavaScript credential callback through this same protected API, not a form-post callback.
 
 **Tradeoff:** requests make an extra hop through Next.js. The API and frontend remain independently deployable, while local and deployed browser behavior stay consistent.
 
@@ -140,7 +148,7 @@ Browser tests use the local demo accounts and exercise discovery, pagination, mo
 
 ## Before submission
 
-1. Connect Google and Stripe sandbox, then test a real Google login and complete a real sandbox checkout/refund.
+1. Connect Google and Stripe sandbox, then test a real Google login and complete a real sandbox checkout/refund. Configure Resend and verify a real booking notification email using the bonus guide.
 2. Deploy PostgreSQL, Express, and Next.js. Follow [DEPLOYMENT.md](DEPLOYMENT.md).
 3. Verify the GitHub repository includes the app, docs, and screenshots but no local `.env` files or database data.
 4. Add deployment URLs and reviewer credentials only where appropriate; never commit secrets.

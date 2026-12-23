@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowUpRight,
+  Bell,
   CalendarDays,
   Check,
   CircleDollarSign,
@@ -20,10 +21,12 @@ import {
 } from "lucide-react";
 import { api, courtImage, dateLabel, money } from "@/lib/api";
 import type { Booking, Court, Payment, Role, Stats, User } from "@/lib/types";
-import { useAuth } from "./providers";
+import { useAuth, useLiveStatus } from "./providers";
 import { Empty, ErrorBox, Loading, Status } from "./ui";
 import { CourtEditor } from "./court-editor";
 import { BookingList } from "./booking-list";
+import { Notifications, type NotificationPage } from "./notifications";
+import { DownloadButton } from "./download-button";
 
 export function Dashboard({ role }: { role: Role }) {
   const auth = useAuth();
@@ -50,6 +53,7 @@ export function Dashboard({ role }: { role: Role }) {
 }
 function DashboardContent({ role, user }: { role: Role; user: User }) {
   const auth = useAuth();
+  const liveStatus = useLiveStatus();
   const router = useRouter();
   const params = useSearchParams();
   const client = useQueryClient();
@@ -60,6 +64,10 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
   const [editor, setEditor] = useState<Court | null | undefined>(undefined);
   const [filter, setFilter] = useState("all");
   const [userSearch, setUserSearch] = useState("");
+  const notifications = useQuery({
+    queryKey: ["notifications", 1],
+    queryFn: () => api<NotificationPage>("/notifications?page=1"),
+  });
   const stats = useQuery({
     queryKey: ["stats", role],
     queryFn: () => api<Stats>("/dashboard/stats"),
@@ -130,6 +138,11 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
   }
   const menus = [
     { id: "overview", label: "Overview", icon: <LayoutDashboard size={18} /> },
+    {
+      id: "notifications",
+      label: `Notifications${notifications.data?.unread ? ` (${notifications.data.unread})` : ""}`,
+      icon: <Bell size={18} />,
+    },
     {
       id: "bookings",
       label: role === "player" ? "My bookings" : "Bookings",
@@ -299,6 +312,14 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
             </Link>
           )}
         </div>
+        <p
+          className="live-status"
+          role="status"
+          aria-label="Live update connection"
+        >
+          <span className="live-dot" />
+          {liveStatus}
+        </p>
         {error ? <ErrorBox error={error} /> : null}
         {notice && (
           <div className="success-box" role="status">
@@ -324,6 +345,7 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
             your reservation.
           </div>
         )}
+        {view === "notifications" && <Notifications role={role} />}
         {view === "overview" && (
           <>
             {stats.isLoading ? (
@@ -634,6 +656,7 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
                       <th>Amount</th>
                       <th>Status</th>
                       <th>Date</th>
+                      <th>Receipt</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -654,6 +677,12 @@ function DashboardContent({ role, user }: { role: Role; user: User }) {
                           <Status value={p.status} />
                         </td>
                         <td>{dateLabel(p.created_at)}</td>
+                        <td>
+                          <DownloadButton
+                            bookingId={p.booking_id}
+                            kind="receipt"
+                          />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
