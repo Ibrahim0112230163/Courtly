@@ -4,7 +4,7 @@ A full-stack court booking application built for the Web Instructor Trainee hiri
 
 ## Project status
 
-The workspace contains independently runnable `client/` and `server/` applications, published as separate public repositories for the assessment. Their existing Git histories are preserved; the combined repository is also retained for development. The frontend and backend keep their own dependency locks. Google and Stripe integrations require account credentials and live sandbox verification before submission.
+The workspace contains independently runnable `client/` and `server/` applications, published as separate public repositories for the assessment. Their existing Git histories are preserved; the combined repository is also retained for development. The frontend and backend keep their own dependency locks. Stripe sandbox checkout, signed webhook fulfillment, owner approval, admin payment history, and refunds have been verified locally. The user confirmed successful local Google sign-in. The deployed integrations still require acceptance testing before submission.
 
 | Deliverable       | Location / status                                                         |
 | ----------------- | ------------------------------------------------------------------------- |
@@ -16,8 +16,10 @@ The workspace contains independently runnable `client/` and `server/` applicatio
 | Server repository | [courtly-server](https://github.com/Ibrahim0112230163/courtly-server) |
 | Live frontend     | Pending deployment                                                        |
 | Live API          | Pending deployment                                                        |
-| Google sign-in    | Implemented; OAuth Client ID required                                     |
-| Online payment    | Implemented; Stripe test key and webhook secret required                  |
+| Google sign-in    | Local login confirmed by user; live-domain verification pending          |
+| Online payment    | Local Stripe sandbox payment and refund verified; hosted webhook pending |
+
+See the [Stripe sandbox acceptance report](server/docs/STRIPE_VERIFICATION.md) for the verified flow and local startup commands.
 
 ## Run it locally
 
@@ -151,7 +153,7 @@ See [account and credential setup](docs/ACCOUNT_SETUP.md) for the Google, Stripe
 
 ## Before submission
 
-1. Connect Google and Stripe sandbox, then test a real Google login and complete a real sandbox checkout/refund. Configure Resend and verify a real booking notification email using the bonus guide.
+1. Repeat Google login and Stripe sandbox checkout/refund on the deployed site with its own webhook endpoint. Both flows have been checked locally. Configure Resend and verify a real booking notification email using the bonus guide.
 2. Deploy PostgreSQL, Express, and Next.js. Follow [DEPLOYMENT.md](DEPLOYMENT.md).
 3. Verify the GitHub repository includes the app, docs, and screenshots but no local `.env` files or database data.
 4. Add deployment URLs and reviewer credentials only where appropriate; never commit secrets.

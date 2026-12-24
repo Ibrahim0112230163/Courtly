@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "concurrently -n api,web -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "setup": "npm --prefix server install && npm --prefix client install",
+    "stripe:listen": "npm --prefix server run stripe:listen",
     "test": "npm --prefix server test && npm --prefix client run typecheck",
     "build": "npm --prefix client run build"
   },
