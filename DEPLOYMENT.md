@@ -5,7 +5,7 @@
 | Item                                                | Where it goes                         | Why                                                         |
 | --------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- |
 | Access to the Courtly GitHub repository             | Remote `origin` at the workspace root | Publishes the frontend, backend, and documentation together |
-| PostgreSQL connection string                        | Server `DATABASE_URL`                 | Persistent hosted data                                      |
+| PostgreSQL connection string  | Server `DATABASE_URL`                 | Persistent hosted data                                      |
 | Hosting access for one Node API and one Next.js app | Hosting dashboards                    | Publish both services                                       |
 | Google Web OAuth Client ID                          | Server `GOOGLE_CLIENT_ID`             | Google sign-in; the ID itself is public                     |
 | Stripe sandbox secret key (`sk_test_…`)             | Server `STRIPE_SECRET_KEY`            | Create and verify Checkout sessions                         |
@@ -15,23 +15,29 @@
 
 Set private values directly in your hosting secret settings or ignored local `.env`. Never put secret keys in `NEXT_PUBLIC_*` variables or Git commits. The Google JavaScript credential flow does not need a Google client secret. Stripe hosted checkout does not need a frontend publishable key.
 
-## Publish the repository
+## Publish the client and server repositories
 
-The project is published as one repository containing `client/`, `server/`, and the root documentation. From the workspace root, with the empty GitHub repository as `origin`, use:
+The assessment asks for public client and server repositories with meaningful history. The workspace contains separate Git histories in `client/` and `server/`; preserve them when publishing. The combined workspace repository is an additional development copy.
 
-```powershell
-git status --short
-git add -A
-git commit -m "first commit"
-git branch -M main
-git push -u origin main
-```
+Clone the two submitted repositories into sibling directories named `client` and `server` to run the browser tests. Each repository has its own package lock and CI checks.
 
-The root `.gitignore` excludes local environment files, dependencies, build output, test artifacts, and the development database. Review `git status` before committing and never force-add `.env` or database files. Hosting remains a separate setup; see the sections below.
+Before committing, review `git status` and the staged diff. Never force-add local `.env`, database files, or provider credentials. Commit each actual feature or fix with a meaningful message; do not fabricate historical commits or squash the submission into one initial commit.
+
+## Deployment order
+
+1. Publish the client and API repositories.
+2. Create the Render API and PostgreSQL database from `server/render.yaml` (standalone API repo: `render.yaml`). For the combined repository, use the root `render.yaml`, which sets `rootDir: server`.
+3. Use the API's actual origin as Vercel `API_URL` before deploying the client. In the combined repository set Vercel Root Directory to `client`; in the standalone client repository use its root.
+4. Set the API's `FRONTEND_URL` to the frontend's actual origin. Add the Google and Stripe credentials, then redeploy.
+5. Explicitly seed the deployed demo accounts and run the live acceptance checks below.
+
+The blueprint selects free assessment plans explicitly. Free API instances sleep and pause background workers; free databases expire. Check that the database lifetime covers the assessment. Use an approved always-running plan for reliable background processing. See [Render's documented limits](https://render.com/docs/free).
+
+Account actions and credential instructions are in [ACCOUNT_SETUP.md](docs/ACCOUNT_SETUP.md).
 
 ## PostgreSQL and Express
 
-Use a managed PostgreSQL database reachable from the API host. A Render blueprint is included in the server repository as one deployment option. Its services may incur charges; review the provider's current plan in your account before creating them. No hosting resources have been created automatically.
+Use a managed PostgreSQL database reachable from the API host. Render blueprints are included for both the combined and standalone API repositories. Review the selected plan and expiry date before provisioning.
 
 Server build command: `npm ci --omit=dev`
 
@@ -52,6 +58,8 @@ STRIPE_WEBHOOK_SECRET=whsec_YOUR_ENDPOINT_SECRET
 ```
 
 Use the database provider's TLS connection string. The app never disables certificate verification. The API host supplies `PORT`. It must be a continuously running Node service: the reservation reconciliation interval is not intended for short-lived serverless functions. `trust proxy` is set to one hop; check your host's proxy topology before changing it.
+
+For local development, leave `DATABASE_URL` empty to use the persistent embedded PostgreSQL database. For deployment, set `DATABASE_URL` to your hosted PostgreSQL connection string. Express connects directly using `pg` and applies the schema at startup; no separate database-platform SDK or authentication service is needed.
 
 At startup, the server applies the idempotent schema. For a demo deployment, run a single API instance initially. Create example courts/accounts deliberately using `npm run seed` with a unique `DEMO_PASSWORD` configured in the server environment. Production does not seed automatically. Remove `DEMO_PASSWORD` after seeding. Record the admin login for the reviewer privately.
 

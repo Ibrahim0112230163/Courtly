@@ -2,7 +2,7 @@
 
 A responsive Next.js frontend for a full-stack sports court booking app. Find a local court, reserve an hour, pay through Stripe sandbox, and track your game from a role-specific dashboard.
 
-**Source repository:** [Courtly](https://github.com/Ibrahim0112230163/Courtly). **Live website:** pending deployment. **API URL:** pending deployment.
+**Source repository:** [courtly-client](https://github.com/Ibrahim0112230163/courtly-client). **API repository:** [courtly-server](https://github.com/Ibrahim0112230163/courtly-server). **Live website:** pending deployment. **API URL:** pending deployment.
 
 ## Run
 
@@ -58,9 +58,11 @@ See [the bonus walkthrough](docs/BONUS.md) for a two-browser demonstration, emai
 npm run typecheck
 npm run build
 npm exec playwright install chromium
-# With both the frontend and API running on a disposable seeded local database:
+# With the sibling server folder installed; ports 3000 and 4000 must be free:
 npm run test:e2e
 ```
+
+Playwright starts the sibling `../server` API and Next.js automatically. It uses a disposable in-memory database; your `.env` database and external credentials are not used. Keep ports 3000 and 4000 free. Clone the client and server repositories into sibling folders named `client` and `server` to run these tests.
 
 The browser tests cover public discovery and pagination, mobile layout, login redirects and private refresh, booking create/edit/cancel/remove, owner court CRUD, and admin navigation. The API's separate tests cover permissions, concurrent bookings and payment verification. Google/Stripe need credentials and real sandbox acceptance testing before submission.
 
@@ -69,3 +71,5 @@ The browser tests cover public discovery and pagination, mobile layout, login re
 Deploy as a Next.js application. Set `API_URL` to the deployed API origin before `npm run build`. On a Node host, use `npm start`. Set the API's `FRONTEND_URL` to the final HTTPS frontend origin. Google and Stripe credentials live on the API, never in client public environment variables.
 
 See [deployment instructions](docs/DEPLOYMENT.md), [the complete project specification](docs/PROJECT.md), and [the Bangla interview guide](docs/INTERVIEW_GUIDE.md).
+
+See [account and credential setup](docs/ACCOUNT_SETUP.md) to enable Google login, Stripe sandbox and live hosting.

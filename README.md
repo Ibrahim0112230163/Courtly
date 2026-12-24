@@ -4,7 +4,7 @@ A full-stack court booking application built for the Web Instructor Trainee hiri
 
 ## Project status
 
-The application is maintained as a single repository, with independently runnable `client/` and `server/` applications. The frontend and backend keep their own dependency locks. Google and Stripe integrations require account credentials and live sandbox verification before submission.
+The workspace contains independently runnable `client/` and `server/` applications, published as separate public repositories for the assessment. Their existing Git histories are preserved; the combined repository is also retained for development. The frontend and backend keep their own dependency locks. Google and Stripe integrations require account credentials and live sandbox verification before submission.
 
 | Deliverable       | Location / status                                                         |
 | ----------------- | ------------------------------------------------------------------------- |
@@ -12,7 +12,8 @@ The application is maintained as a single repository, with independently runnabl
 | Backend           | `server/` — Node.js, Express, PostgreSQL                                  |
 | Local website     | http://localhost:3000                                                     |
 | Local API         | http://localhost:4000/api/health                                          |
-| Source repository | [Ibrahim0112230163/Courtly](https://github.com/Ibrahim0112230163/Courtly) |
+| Client repository | [courtly-client](https://github.com/Ibrahim0112230163/courtly-client) |
+| Server repository | [courtly-server](https://github.com/Ibrahim0112230163/courtly-server) |
 | Live frontend     | Pending deployment                                                        |
 | Live API          | Pending deployment                                                        |
 | Google sign-in    | Implemented; OAuth Client ID required                                     |
@@ -134,7 +135,7 @@ npm.cmd --prefix client run typecheck
 npm.cmd --prefix client run build
 ```
 
-With both services running:
+Stop any local servers on ports 3000 and 4000, then run:
 
 ```powershell
 cd client
@@ -144,7 +145,9 @@ npm.cmd run test:e2e
 
 API tests use a fresh embedded PostgreSQL database and a deterministic Stripe test double. They exercise HTTP authentication, access control, SQL constraints, concurrent reservation requests, payment states, official Stripe webhook signature verification, refunds, and revocation. They **do not prove a real Stripe or Google account connection**. The server CI also runs this suite against a dedicated PostgreSQL service.
 
-Browser tests use the local demo accounts and exercise discovery, pagination, mobile layout, login redirects, booking changes, owner CRUD, and admin navigation. They must run against a disposable local/demo database with payments unconfigured. Screenshots and traces go under `client/test-results/`.
+Browser tests use the local demo accounts and exercise discovery, pagination, mobile layout, login redirects, booking changes, owner CRUD, and admin navigation. Playwright starts both services automatically, with a fresh in-memory database and external payments disabled. Existing local servers are never reused. Screenshots and traces go under `client/test-results/`.
+
+See [account and credential setup](docs/ACCOUNT_SETUP.md) for the Google, Stripe and hosting steps that require your accounts.
 
 ## Before submission
 

@@ -11,3 +11,4 @@ playwright-report/
 .npm-cache/
 .publish/
 *.tsbuildinfo
+.vercel/

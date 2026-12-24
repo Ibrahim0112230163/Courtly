@@ -1,0 +1,40 @@
+name: Courtly checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: courtly
+          POSTGRES_PASSWORD: test_only
+          POSTGRES_DB: courtly_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U courtly"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm ci --prefix server
+      - run: npm ci --prefix client
+      - run: npm test --prefix server
+        env:
+          TEST_DATABASE_URL: postgresql://courtly:test_only@localhost:5432/courtly_test
+      - run: npm run typecheck --prefix client
+      - run: npm run build --prefix client
+      - run: npx playwright install --with-deps chromium
+        working-directory: client
+      - run: npm run test:e2e --prefix client
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results
+          path: client/test-results/
