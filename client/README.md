@@ -2,7 +2,9 @@
 
 A responsive Next.js frontend for a full-stack sports court booking app. Find a local court, reserve an hour, pay through Stripe sandbox, and track your game from a role-specific dashboard.
 
-**Source repository:** [courtly-client](https://github.com/Ibrahim0112230163/courtly-client). **API repository:** [courtly-server](https://github.com/Ibrahim0112230163/courtly-server). **Live website:** pending deployment. **API URL:** pending deployment.
+**Source repository:** [courtly-client](https://github.com/Ibrahim0112230163/courtly-client). **API repository:** [courtly-server](https://github.com/Ibrahim0112230163/courtly-server). **Live website:** [courtly-hazel.vercel.app](https://courtly-hazel.vercel.app). **Live API:** [courtly-api-jnr7.onrender.com](https://courtly-api-jnr7.onrender.com/api/health).
+
+Live role logins, intended-page redirects, dashboard reloads at mobile/tablet/desktop widths, search/pagination, and Stripe sandbox checkout/refund passed on 24 December 2026. The live Google origin still needs authorization in Google Cloud. See [deployment status](docs/DEPLOYMENT_STATUS.md).
 
 ## Run
 
@@ -32,7 +34,7 @@ The local login page includes demo role buttons. All demo accounts use `CourtlyD
 | Owner  | owner@courtly.local  |
 | Admin  | admin@courtly.local  |
 
-Use unique credentials for a deployed assessment and share the admin login directly with the reviewer.
+The hosted assessment uses these same role emails with a deployment-specific password supplied separately to the reviewer. The local password above does not work on the hosted site.
 
 ## Stack and decisions
 

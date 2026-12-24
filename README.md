@@ -4,7 +4,7 @@ A full-stack court booking application built for the Web Instructor Trainee hiri
 
 ## Project status
 
-The workspace contains independently runnable `client/` and `server/` applications, published as separate public repositories for the assessment. Their existing Git histories are preserved; the combined repository is also retained for development. The frontend and backend keep their own dependency locks. Stripe sandbox checkout, signed webhook fulfillment, owner approval, admin payment history, and refunds have been verified locally. The user confirmed successful local Google sign-in. The deployed integrations still require acceptance testing before submission.
+The workspace contains independently runnable `client/` and `server/` applications, published as separate public repositories for the assessment. The frontend is deployed on Vercel; Express and PostgreSQL 17 are deployed on Render. All three role logins, private-route reloads, responsive dashboards, search/pagination, hosted Stripe sandbox checkout, signed webhook confirmation, owner approval, admin payments, and refunds passed live checks on 24 December 2026. Local Google login was confirmed by the user; the live domain still needs authorization in Google Cloud.
 
 | Deliverable       | Location / status                                                         |
 | ----------------- | ------------------------------------------------------------------------- |
@@ -14,12 +14,14 @@ The workspace contains independently runnable `client/` and `server/` applicatio
 | Local API         | http://localhost:4000/api/health                                          |
 | Client repository | [courtly-client](https://github.com/Ibrahim0112230163/courtly-client) |
 | Server repository | [courtly-server](https://github.com/Ibrahim0112230163/courtly-server) |
-| Live frontend     | Pending deployment                                                        |
-| Live API          | Pending deployment                                                        |
-| Google sign-in    | Local login confirmed by user; live-domain verification pending          |
-| Online payment    | Local Stripe sandbox payment and refund verified; hosted webhook pending |
+| Live frontend     | [courtly-hazel.vercel.app](https://courtly-hazel.vercel.app) |
+| Live API          | [courtly-api-jnr7.onrender.com/api/health](https://courtly-api-jnr7.onrender.com/api/health) |
+| Google sign-in    | Local login confirmed; live origin authorization pending |
+| Online payment    | Hosted Stripe sandbox checkout, webhook and refund verified |
 
 See the [Stripe sandbox acceptance report](server/docs/STRIPE_VERIFICATION.md) for the verified flow and local startup commands.
+
+The hosted demo accounts use the role emails listed below and a deployment-specific password supplied separately with the reviewer access note. The local demo password does not apply to the hosted site. The free Render database expires on **23 January 2027**; review or extend hosting before that date. See [SUBMISSION.md](SUBMISSION.md) for submission links and the remaining Google setting.
 
 ## Run it locally
 
@@ -153,8 +155,8 @@ See [account and credential setup](docs/ACCOUNT_SETUP.md) for the Google, Stripe
 
 ## Before submission
 
-1. Repeat Google login and Stripe sandbox checkout/refund on the deployed site with its own webhook endpoint. Both flows have been checked locally. Configure Resend and verify a real booking notification email using the bonus guide.
-2. Deploy PostgreSQL, Express, and Next.js. Follow [DEPLOYMENT.md](DEPLOYMENT.md).
+1. Authorize `https://courtly-hazel.vercel.app` in the Google Web client's JavaScript origins and complete a live Google sign-in. Hosted Stripe checkout/refund is already verified. Configure Resend only if you want real bonus email delivery.
+2. Ensure the free Render database remains available through the assessment; its current expiry is 23 January 2027. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting instructions.
 3. Verify the GitHub repository includes the app, docs, and screenshots but no local `.env` files or database data.
 4. Add deployment URLs and reviewer credentials only where appropriate; never commit secrets.
 5. Reload each private dashboard on the live site and verify its session.

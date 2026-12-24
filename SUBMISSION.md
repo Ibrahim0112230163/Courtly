@@ -1,33 +1,36 @@
 # Courtly assessment submission
 
-**Status: not ready to submit until the live links and deployed role logins below are verified.**
+**Remaining mandatory check:** authorize the live frontend origin in Google Cloud and complete Google sign-in on the live site. Deployed email/password and Stripe flows are verified.
 
 **Topic and roles:** Courtly is a sports court booking platform with Player, Court Owner, and Admin roles.
 
-| Required item | Current result |
+| Required item | Link or detail |
 | --- | --- |
-| Client GitHub repository | https://github.com/Ibrahim0112230163/courtly-client — public, with separate commit history |
-| Server GitHub repository | https://github.com/Ibrahim0112230163/courtly-server — public, with separate commit history |
-| Live client | Pending deployment; assigned Vercel domain: `https://courtly-hazel.vercel.app` |
-| Live server | Render API access verified; deployment pending |
-| Hosted PostgreSQL | Render API access verified; provisioning pending |
-| Player test login | `player@courtly.local` — deployed password and login verification pending |
-| Owner test login | `owner@courtly.local` — deployed password and login verification pending |
-| Admin test login | `admin@courtly.local` — deployed password and login verification pending |
+| Live client | https://courtly-hazel.vercel.app |
+| Live server | https://courtly-api-jnr7.onrender.com |
+| Server health | https://courtly-api-jnr7.onrender.com/api/health |
+| Client repository | https://github.com/Ibrahim0112230163/courtly-client |
+| Server repository | https://github.com/Ibrahim0112230163/courtly-server |
+| Player test login | player@courtly.local |
+| Owner test login | owner@courtly.local |
+| Admin test login | admin@courtly.local |
 
-## Verified
+All three deployed logins were tested with the deployment-specific password. Send the password from the separate reviewer access note with this submission; the local demo password does not apply. Infrastructure credentials are not included here.
 
-- Both GitHub repositories are public. Their existing frontend and API CI checks passed.
-- Vercel's existing `courtly` project is configured for Next.js on Node 24.
-- Render API access to the assessment workspace has been verified. No hosted database or API service has been created yet.
-- Local Stripe sandbox checkout, signed webhook, role dashboards, approval, refund, declined-card, and abandoned-checkout checks passed. See [the acceptance report](server/docs/STRIPE_VERIFICATION.md).
-- The Stripe setup helper and acceptance report are published in the server repository at commit `91ba440`.
-- The user confirmed that local Google sign-in successfully opened the Player dashboard. Live-domain Google sign-in remains to be checked after deployment.
+## Live checks passed on 24 December 2026
 
-## Required account steps and live acceptance
+- Public frontend, public API health endpoint, and frontend API proxy.
+- Player, Owner, and Admin email/password login and intended-page redirects.
+- Direct private-dashboard reloads and layouts at widths of 390, 768, and 1440 pixels.
+- Secure, HttpOnly session cookies, database statistics, search, and pagination.
+- Hosted Stripe sandbox Checkout, signed webhook confirmation independent of the success page, player history, owner approval, and admin payment history.
+- Eligible cancellation and a successful full refund verified with Stripe.
+- Both submission repositories are public and retain their separate histories.
 
-1. Provision the Express service and PostgreSQL database using the verified Render account access and the existing deployment configuration.
-2. In Google Auth Platform, ensure `https://courtly-hazel.vercel.app` is authorized as a JavaScript origin for the configured Web client. Local Google sign-in has now been confirmed by the user; repeat it on the deployed frontend.
-3. Deploy both applications, configure the hosted Stripe webhook, and seed the hosted demo accounts with a deployment-specific password.
-4. Verify all three role logins, direct dashboard reloads, Google login, and sandbox checkout/refund on the actual live site.
-5. Replace the pending entries above with the verified live URLs and reviewer login details.
+## Google login
+
+Local Google sign-in was confirmed by the user. The live Google check reports an unauthorized-origin error. Add https://courtly-hazel.vercel.app to the configured Google Web client's Authorized JavaScript origins, save, and complete Google sign-in at the live login page before submission.
+
+## Hosting lifetime
+
+The free Render PostgreSQL instance currently expires on **23 January 2027**. Keep it available through the assessment/interview. The free API may need time to wake after inactivity.
